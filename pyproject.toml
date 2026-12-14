@@ -23,6 +23,7 @@ dependencies = [
     "pymupdf>=1.24,<2",
     "beautifulsoup4>=4.12,<5",
     "lxml>=5.0,<7",
+    "mcp>=2.3,<3",
 ]
 
 [project.optional-dependencies]
@@ -31,6 +32,7 @@ dev = ["pytest>=8,<10"]
 [project.scripts]
 rag-ingest = "semantic_rag.ingest:main"
 rag-eval = "semantic_rag.evaluate:main"
+rag-mcp = "semantic_rag.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

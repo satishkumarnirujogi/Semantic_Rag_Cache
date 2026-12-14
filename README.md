@@ -215,6 +215,25 @@ The response contains `status` (`answered` | `not_found` | `cache_hit`), `answer
 `latency_ms` and per-stage `timings_ms`. `tenant_id` scopes the cache. It is supplied by the caller
 and **not authenticated**, so it is not access control.
 
+## Use it from any AI assistant (MCP)
+
+The RAG also runs as an MCP server, so Claude Desktop, Claude Code, Cursor, VS Code and other MCP
+clients can query the documents directly:
+
+```bash
+rag-mcp                                             # stdio, for desktop assistants
+rag-mcp --transport streamable-http --port 8765     # HTTP: http://127.0.0.1:8765/mcp
+```
+
+It provides four tools:
+- `ask_documents`: a cited answer, or "not found".
+- `search_documents`: ranked passages, with no LLM call or API key needed.
+- `list_documents`: the indexed documents by domain.
+- `ingest_documents`: re-index new or changed files.
+
+It also provides a `grounded_answer` prompt that keeps the assistant to the documents. See
+[docs/MCP.md](docs/MCP.md) for the config of each assistant.
+
 ## Project layout
 
 ```
@@ -232,6 +251,7 @@ src/semantic_rag/
   router.py, prompts.py       routing, grounded JSON generation, escalation
   pipeline.py                 the single answer() used by API, UI and evaluator
   api.py, app.py              FastAPI service, Streamlit UI (chat, corpus, metrics)
+  mcp_server.py               MCP server for AI assistants (stdio + HTTP)
   telemetry.py                SQLite (WAL) request log with per-stage timings
   evaluate.py                 retrieval + answer evaluation
 scripts/                      calibration, model check, API smoke test, German PDF downloader
